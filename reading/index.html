@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge Movers: The Magic Garden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Open+Sans:wght@400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cambridge-blue: #002F6C;
+            --cambridge-dark: #001F4D;
+            --duolingo-red: #FF4B4B;
+            --primary-blue: #1cb0f6;
+            --dark-blue: #1899d6;
+            --success-green: #78c800;
+            --dark-green: #58a700;
+            --error-red: #ff4b4b;
+            --dark-red: #d33131;
+            --bg-color: #ffffff;
+            --text-color: #4b4b4b;
+        }
+
+        * { box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f7f7f7;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            font-size: 22px;
+        }
+
+        /* === NAVBAR SUPERIOR CON BOTÓN DE REGRESO === */
+        .top-navbar {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--cambridge-blue);
+            padding: 15px 30px;
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            box-shadow: 0 6px 0 var(--cambridge-dark);
+            border: 3px solid #1a4a7a;
+        }
+
+        .nav-title {
+            font-family: 'Fredoka One', cursive;
+            color: white;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-home {
+            font-family: 'Fredoka One', cursive;
+            background: var(--duolingo-red);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-shadow: 0 4px 0 #c41e1e;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-home:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn-home:hover {
+            background: #ff3b3b;
+        }
+
+        /* Timer estilo Duolingo */
+        .header-status {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e5e5e5;
+            z-index: 1000;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        #timer-display {
+            font-family: 'Comic Neue', cursive;
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px solid #e5e5e5;
+        }
+
+        h1 {
+            font-family: 'Comic Neue', cursive;
+            color: var(--primary-blue);
+            text-align: center;
+            font-size: 42px;
+            margin-top: 0;
+        }
+
+        .story-box {
+            background: #fdfdfd;
+            border: 2px solid #e5e5e5;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Imágenes con Zoom Cambridge Style */
+        .zoom-container {
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 20px auto;
+            cursor: zoom-in;
+            border: 3px solid #e5e5e5;
+            max-width: 80%;
+            transition: transform 0.2s;
+        }
+
+        .zoom-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .zoom-container:active img { transform: scale(1.8); }
+
+        /* Tabla de preguntas Duolingo-Style */
+        .quiz-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 12px;
+        }
+
+        .q-row {
+            background: white;
+            transition: 0.3s;
+        }
+
+        .q-text {
+            padding: 15px;
+            border: 2px solid #e5e5e5;
+            border-right: none;
+            border-radius: 15px 0 0 15px;
+            font-size: 24px;
+        }
+
+        .q-actions {
+            padding: 15px;
+            border: 2px solid #e5e5e5;
+            border-left: none;
+            border-radius: 0 15px 15px 0;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        /* Botones estilo Duolingo */
+        .btn-duo {
+            padding: 10px 25px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 15px;
+            border: 2px solid #e5e5e5;
+            background: white;
+            color: #afafaf;
+            box-shadow: 0 4px 0 #e5e5e5;
+            transition: all 0.1s;
+            margin-left: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-duo.selected-true {
+            background: var(--success-green);
+            color: white;
+            border-color: var(--dark-green);
+            box-shadow: 0 4px 0 var(--dark-green);
+        }
+
+        .btn-duo.selected-false {
+            background: var(--error-red);
+            color: white;
+            border-color: var(--dark-red);
+            box-shadow: 0 4px 0 var(--dark-red);
+        }
+
+        .btn-duo:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 0 0;
+        }
+
+        .btn-duo:disabled { cursor: not-allowed; }
+
+        /* Botón de acción principal */
+        #main-action-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Comic Neue', cursive;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--dark-blue);
+            margin-top: 40px;
+        }
+
+        #main-action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--dark-blue);
+        }
+
+        .fullscreen-btn {
+            background: none;
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #afafaf;
+        }
+
+        /* Feedback visual post-check */
+        .correct-row { background-color: #d7ffb8 !important; border-color: #58a700 !important; }
+        .incorrect-row { background-color: #ffdfe0 !important; border-color: #ff4b4b !important; }
+
+        @media (max-width: 768px) {
+            .top-navbar { flex-direction: column; gap: 10px; padding: 12px 20px; }
+            .container { padding: 20px; }
+            h1 { font-size: 28px; }
+            .q-text { font-size: 18px; padding: 10px; }
+            .btn-duo { font-size: 16px; padding: 8px 15px; }
+            #main-action-btn { font-size: 22px; padding: 15px; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<!-- === NAVBAR SUPERIOR CON BOTÓN DE REGRESO === -->
+<nav class="top-navbar">
+    <div class="nav-title">📖 The Magic Garden</div>
+    <!-- RUTA RELATIVA PARA GITHUB: "../" sube un nivel para encontrar index.html -->
+    <a href="../index.html" class="btn-home">🏠 Volver al Inicio</a>
+</nav>
+
+<div class="header-status">
+    <div id="timer-display">⏱️ 20:00</div>
+    <button class="fullscreen-btn" onclick="toggleFullScreen()">Toggle Fullscreen ⛶</button>
+</div>
+
+<div class="container">
+    <h1>The Magic Garden Adventure</h1>
+
+    <div class="story-box">
+        <div class="zoom-container">
+            <img src="https://res.cloudinary.com/dslu7arqa/image/upload/v1778938118/the_magic_garden_01_iykft6.jpg">
+        </div>
+        <p>Leo and Mia are at the park with their big dog, Barnaby. The sun is very hot, so they sit under a large, green tree. Suddenly, Barnaby finds a small, blue door in the grass!</p>
+
+        <div class="zoom-container">
+            <img src="https://res.cloudinary.com/dslu7arqa/image/upload/v1778938118/the_magic_garden_02_f2msnb.jpg">
+        </div>
+        <p>Leo opens the door. Inside, they see flowers that can sing and a purple pond with orange fish. "Look!" shouts Mia. "The fish are wearing tiny hats!"</p>
+
+        <div class="zoom-container">
+            <img src="https://res.cloudinary.com/dslu7arqa/image/upload/v1778938118/the_magic_garden_03_bwjyup.jpg">
+        </div>
+        <p>Leo and Mia drink pink lemonade and eat chocolate cookies. It is the best day ever.</p>
+    </div>
+
+    <h3 style="font-family: 'Comic Neue'; color: var(--primary-blue);">True or False?</h3>
+    <table class="quiz-table" id="quizTable"></table>
+
+    <button id="main-action-btn" onclick="handleMainAction()">CHECK</button>
+</div>
+
+<script>
+    const questions = [
+        { q: "Leo and Mia are at the beach.", a: false },
+        { q: "Barnaby is a big dog.", a: true },
+        { q: "The children sit under a green tree.", a: true },
+        { q: "Barnaby finds a small, red door.", a: false },
+        { q: "The flowers in the garden can sing.", a: true },
+        { q: "The pond is purple.", a: true },
+        { q: "The fish are wearing tiny shoes.", a: false },
+        { q: "A friendly frog speaks to the children.", a: true },
+        { q: "The children drink apple juice.", a: false },
+        { q: "Leo and Mia eat chocolate cookies.", a: true }
+    ];
+
+    // Persistencia basada en nombre del estudiante del index principal
+    const studentName = localStorage.getItem('exam_student_name') || "Guest_User";
+    const storageKey = `magic_garden_results_${studentName.replace(/\s+/g, '_')}`;
+    let isFinished = false;
+
+    // Cargar preguntas
+    const table = document.getElementById('quizTable');
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function init() {
+        const savedData = JSON.parse(localStorage.getItem(storageKey));
+        
+        questions.forEach((item, index) => {
+            const row = document.createElement('tr');
+            row.className = 'q-row';
+            row.id = `row-${index}`;
+            row.innerHTML = `
+                <td class="q-text">${index + 1}. ${item.q}</td>
+                <td class="q-actions">
+                    <button class="btn-duo" id="btn-t-${index}" onclick="setAnswer(${index}, true)">True</button>
+                    <button class="btn-duo" id="btn-f-${index}" onclick="setAnswer(${index}, false)">False</button>
+                </td>
+            `;
+            table.appendChild(row);
+
+            // Si ya terminó antes, bloquear y mostrar resultados
+            if(savedData && savedData.finished) {
+                isFinished = true;
+                applySavedSelection(index, savedData.answers[index]);
+                lockAll();
+            }
+        });
+
+        if(isFinished) showFinishState();
+    }
+
+    function setAnswer(index, val) {
+        if(isFinished) return;
+        userAnswers[index] = val;
+        document.getElementById(`btn-t-${index}`).className = val === true ? 'btn-duo selected-true' : 'btn-duo';
+        document.getElementById(`btn-f-${index}`).className = val === false ? 'btn-duo selected-false' : 'btn-duo';
+    }
+
+    function applySavedSelection(index, val) {
+        if(val === null) return;
+        const btnId = val ? `btn-t-${index}` : `btn-f-${index}`;
+        document.getElementById(btnId).className = val ? 'btn-duo selected-true' : 'btn-duo selected-false';
+    }
+
+    // Timer 15 min
+    let timeLeft = 15 * 60;
+    const timerInterval = setInterval(() => {
+        if(isFinished) { clearInterval(timerInterval); return; }
+        timeLeft--;
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById('timer-display').innerHTML = `⏱️ ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (timeLeft <= 0) handleMainAction();
+    }, 1000);
+
+    function handleMainAction() {
+        const btn = document.getElementById('main-action-btn');
+        if (btn.innerText === "CHECK") {
+            checkResults();
+        } else {
+            window.location.href = "../index.html";
+        }
+    }
+
+    function checkResults() {
+        isFinished = true;
+        clearInterval(timerInterval);
+        let score = 0;
+
+        questions.forEach((item, index) => {
+            const row = document.getElementById(`row-${index}`);
+            if (userAnswers[index] === item.a) {
+                score++;
+                row.classList.add('correct-row');
+            } else {
+                row.classList.add('incorrect-row');
+            }
+        });
+
+        // Guardar permanentemente para este nombre
+        localStorage.setItem(storageKey, JSON.stringify({
+            finished: true,
+            answers: userAnswers,
+            score: score
+        }));
+
+        lockAll();
+        showFinishState();
+    }
+
+    function lockAll() {
+        document.querySelectorAll('.btn-duo').forEach(b => b.disabled = true);
+    }
+
+    function showFinishState() {
+        const btn = document.getElementById('main-action-btn');
+        btn.innerText = "FINISH";
+        btn.style.background = "var(--success-green)";
+        btn.style.boxShadow = "0 6px 0 var(--dark-green)";
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+        }
+    }
+
+    // Bloqueos de seguridad adicionales
+    document.onkeydown = function(e) {
+        if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
+            return false;
+        }
+    };
+
+    init();
+</script>
+
+</body>
+</html>
